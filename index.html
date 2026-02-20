@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lista de Tarefas</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Lista de Tarefas</h1>
+
+    <form id="todo-form" novalidate>
+      <label for="todo-input" class="sr-only">Nova tarefa</label>
+      <input type="text" id="todo-input" placeholder="Digite uma nova tarefa" autocomplete="off" />
+      <button type="submit">Adicionar</button>
+    </form>
+
+    <p id="msg" aria-live="polite"></p>
+
+    <div class="status">
+      <p id="contador" aria-live="polite"></p>
+      <button id="limpar-concluidas" type="button">Limpar concluídas</button>
+    </div>
+
+    <ul id="todo-list" class="todo-list"></ul>
+  </main>
+
+  <!-- Modal de confirmação -->
+  <div id="confirm-modal" class="modal" aria-hidden="true">
+    <div class="modal-overlay" data-close></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <h2 id="modal-title">Confirmação</h2>
+      <p id="modal-msg">Tem certeza que deseja remover as tarefas concluídas?</p>
+      <div class="modal-actions">
+        <button id="modal-confirm" type="button">Sim, remover</button>
+        <button id="modal-cancel" type="button">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
